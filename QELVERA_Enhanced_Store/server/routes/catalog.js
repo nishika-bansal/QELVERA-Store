@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { listProducts, getProduct } from '../controllers/productController.js';
+import { categories, collections } from '../controllers/catalogController.js';
+import { quote, getCart, saveCart, getWishlist, toggleWishlist } from '../controllers/cartController.js';
+import { protect } from '../middleware/auth.js';
+const r = Router();
+r.get('/products', listProducts);
+r.get('/products/:slug', getProduct);
+r.get('/categories', categories.publicList);
+r.get('/collections', collections.publicList);
+r.post('/cart/quote', quote);
+r.get('/cart', protect, getCart);
+r.put('/cart', protect, saveCart);
+r.get('/wishlist', protect, getWishlist);
+r.post('/wishlist/:productId', protect, toggleWishlist);
+export default r;
