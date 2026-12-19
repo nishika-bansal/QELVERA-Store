@@ -2,7 +2,7 @@ import { query, withTransaction } from '../config/postgres.js';
 import { AppError, asyncHandler } from '../utils/AppError.js';
 
 const mapReview = r => ({
-  ...r, _id: r.id, product: r.product_id, user: r.user_id, order: r.order_id,
+  ...r, _id: r.id, product: r.product || r.product_id, user: r.user || r.user_id, order: r.order_id,
   isPublished: r.is_published, createdAt: r.created_at, updatedAt: r.updated_at
 });
 
