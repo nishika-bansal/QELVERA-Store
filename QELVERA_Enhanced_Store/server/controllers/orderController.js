@@ -22,7 +22,8 @@ const orderSelect = `select o.*,
   coalesce((select jsonb_agg(jsonb_build_object(
     'id', oi.id, 'product_id', oi.product_id, 'name', oi.name, 'image', oi.image,
     'price', oi.price, 'qty', oi.qty, 'size', oi.size, 'color', oi.color
-  ) order by oi.id) from public.order_items oi where oi.order_id = o.id), '[]'::jsonb) as items`;
+  ) order by oi.id) from public.order_items oi where oi.order_id = o.id), '[]'::jsonb) as items
+  from public.orders o`;
 
 const confirmPaidOrder = async (order, statusBody) => {
   const status = statusBody.txnStatus || statusBody.resultInfo?.resultStatus;
@@ -190,7 +191,7 @@ export const orderDetail = asyncHandler(async (req, res) => {
 
 export const adminOrders = asyncHandler(async (_req, res) => {
   const result = await query(
-    `${orderSelect},
+    `${orderSelect.replace(' from public.orders o', '')},
      jsonb_build_object('id',u.id,'_id',u.id,'name',u.name,'email',u.email) as user
      from public.orders o join public.users u on u.id = o.user_id
      order by o.created_at desc limit 300`
