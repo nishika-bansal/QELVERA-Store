@@ -206,3 +206,32 @@ footer{background:#191612}
 .qv-feature-copy .light-btn{padding:12px 15px;font-size:8px}
 @media(max-width:760px){.qv-editorial-home{grid-template-columns:1fr}.qv-editorial-campaign{min-height:590px}.qv-editorial-side{grid-template-rows:auto auto}.qv-mini-shop{min-height:0;padding:24px 18px}.qv-mini-categories{gap:8px}.qv-mini-categories img{height:145px}.qv-editorial-feature{min-height:370px}.qv-editorial-overlay h1{font-size:58px}}
 @media(max-width:420px){.qv-mini-categories{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.qv-mini-categories img{height:180px}.qv-mini-heading{align-items:start;flex-direction:column}}
+
+/* Reference-led QÉLVÉRA storefront: distinct full-width campaign, PLP and category sections */
+.qv-full-editorial-hero{margin:0 0 0;height:min(760px,70vw);min-height:570px;border-radius:0}
+.collections{padding:88px 6.5% 100px;background:#f8f7f3}
+.collections .section-heading h2{font-family:'DM Sans',sans-serif;font-size:clamp(30px,3.4vw,48px);font-weight:750;letter-spacing:-1.8px;text-transform:uppercase}
+.qv-category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.qv-category-grid .collection-card{background:transparent;box-shadow:none;border-right:1px solid #d9d5ce;padding-right:12px}
+.qv-category-grid .collection-card:last-child{border-right:0}
+.qv-category-grid .collection-card img{height:clamp(240px,29vw,390px);object-fit:cover;object-position:center top}
+.qv-category-grid .collection-card span{padding:0 2px;margin:17px 0 8px;font-size:8px;letter-spacing:1.4px}
+.qv-category-grid .collection-card b{padding:0 2px 8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:650;letter-spacing:.3px}
+.qv-category-grid .collection-card:after{content:'SHOP NOW  ↗';display:inline-block;margin:4px 2px 12px;padding:10px 13px;border:1px solid #bdb8af;font-size:8px;letter-spacing:1.1px;transition:.2s}
+.qv-category-grid .collection-card:hover:after{background:#211e1a;color:#fff;border-color:#211e1a}
+.shop{padding:95px 6.5% 105px;background:#f0efeb}
+.shop .section-heading h2{font-family:'DM Sans',sans-serif;font-size:clamp(30px,3.4vw,48px);font-weight:750;letter-spacing:-1.8px;text-transform:uppercase}
+.shop-controls{display:flex;justify-content:space-between;align-items:center;padding:13px 0 20px;border-top:1px solid #d9d5ce;font-size:10px;color:#756f66}
+.shop-controls select{border:1px solid #d4cfc6;background:transparent;padding:9px 12px;color:#302c27;font-size:10px}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#f0efeb}
+.product{background:#f0efeb;padding:0 3px 15px}
+.product-image{height:clamp(360px,44vw,610px);background:#e8e7e3}
+.product-image>img{object-fit:cover;object-position:center top}
+.product-tag{top:12px;left:12px;font-size:8px}
+.quick-add{transform:none;bottom:0;left:0;width:100%;height:40px;background:#171614eF}
+.product-info{padding:13px 10px 17px;align-items:flex-start}
+.product-info h3{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:650;letter-spacing:.2px;text-transform:uppercase}
+.product-info p{font-size:9px;letter-spacing:.5px;text-transform:uppercase}
+.product-info>b{font-size:11px;color:#211e1a;white-space:nowrap}
+@media(max-width:900px){.qv-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qv-category-grid .collection-card{border-right:0}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-image{height:470px}}
+@media(max-width:650px){.qv-full-editorial-hero{height:640px;min-height:0}.collections{padding:65px 5% 72px}.qv-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.qv-category-grid .collection-card img{height:245px}.qv-category-grid .collection-card b{font-size:12px}.qv-category-grid .collection-card:after{font-size:7px;padding:8px}.shop{padding:65px 4% 75px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.product-image{height:300px}.product-info{padding:11px 7px 14px}.product-info h3{font-size:10px}.product-info p{font-size:8px}.product-info>b{font-size:10px}.quick-add{height:35px;font-size:7px}}
