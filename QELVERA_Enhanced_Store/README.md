@@ -1,6 +1,6 @@
 # QÉLVÉRA — Fashion House & Online Boutique
 
-A premium editorial storefront for an independent fashion label, paired with an Express/MongoDB commerce API and private Admin Studio.
+A premium editorial storefront for an independent fashion label, paired with an Express/Supabase PostgreSQL commerce API and private Admin Studio.
 
 ## Included
 
@@ -14,7 +14,7 @@ A premium editorial storefront for an independent fashion label, paired with an 
 - Cash on Delivery order creation (COD) with stock reservation.
 - Customer coupon-code entry at checkout; discount eligibility and amount are validated on the server.
 - Verified-buyer reviews: only customers with a delivered order can submit a product review.
-- Return/exchange request API for delivered orders within the configured return window; customer requests are stored in MongoDB.
+- Return/exchange request API for delivered orders within the configured return window; customer requests are stored in PostgreSQL.
 - Custom-design enquiries saved to MongoDB.
 
 ### Private Admin Studio (`/admin`)
@@ -28,7 +28,7 @@ A premium editorial storefront for an independent fashion label, paired with an 
 - Moderate customer reviews (publish/hide) and review return/exchange requests.
 
 ### Backend
-- MongoDB Atlas persistence, password hashing, JWT authentication and admin role checks.
+- Supabase PostgreSQL persistence, password hashing, JWT authentication and admin role checks.
 - Helmet, CORS, API rate limiting and server-side product price/stock validation.
 - Paytm Payment Gateway order creation and payment signature verification.
 - COD order flow and order status/tracking metadata.
@@ -40,7 +40,7 @@ Requirements: Node.js LTS and npm.
 
 1. Extract the ZIP and open the folder in VS Code.
 2. Create `server/.env` by copying `server/.env.example`.
-3. Add `MONGODB_URI` and a long random `JWT_SECRET` to `server/.env`.
+3. Add the Supabase PostgreSQL `DATABASE_URL` (server-side only) and a long random `JWT_SECRET` to `server/.env`. Apply `supabase/schema.sql` to the Supabase project before starting the API.
 4. Install dependencies:
    ```bash
    npm install
@@ -69,7 +69,7 @@ Remove `ADMIN_PASSWORD` from the environment after the admin account is created.
 
 ## Required integrations
 
-- **MongoDB Atlas:** set `MONGODB_URI` in the Render backend environment.
+- **Supabase PostgreSQL:** set `DATABASE_URL` to the Supabase Session Pooler connection string in the Render backend environment. Keep the database password private; never add it to Vercel.
 - **Cloudinary:** set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` to enable admin image uploads.
 - **Paytm Payment Gateway:** set `PAYTM_MID`, `PAYTM_MERCHANT_KEY`, `PAYTM_WEBSITE_NAME`, `PAYTM_ENV=staging`, and `API_PUBLIC_URL` for online payment testing. Use live keys only after Paytm Payment Gateway account/KYC approval and end-to-end testing.
 - **COD:** no payment provider keys required; configure whether COD should be offered operationally before launch.
@@ -85,13 +85,13 @@ Do not commit either `.env` file. Confirm `.gitignore` excludes `.env`, `.env.*`
 ### 2. Deploy the backend to Render
 
 - Create a Render Web Service from the GitHub repository, or use the included `render.yaml` Blueprint.
-- The service root directory is `server`.
+- The service root directory is `QELVERA_Enhanced_Store/server`.
 - Build command: `npm install`.
 - Start command: `npm start`.
 - Health check: `/api/health`.
-- Add environment variables from `server/.env.example`. Set `CLIENT_URL` to the exact deployed Vercel frontend origin.
-- Set `MONGODB_URI`, `JWT_SECRET`, Cloudinary credentials and Paytm Payment Gateway TEST keys as applicable.
-- After deploy, open the Render Shell and run `npm run seed:admin`; set `ADMIN_EMAIL` and `ADMIN_PASSWORD` temporarily, then remove `ADMIN_PASSWORD`.
+- Add the backend environment variables manually: `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL`, and the required Cloudinary/Paytm settings. Set `CLIENT_URL` to the exact deployed Vercel frontend origin.
+- Set `DATABASE_URL`, `JWT_SECRET`, Cloudinary credentials and Paytm Payment Gateway TEST keys as applicable.
+- After the database schema has been applied and the backend is healthy, open the Render Shell and run `npm run seed:admin`; set `ADMIN_EMAIL` and `ADMIN_PASSWORD` temporarily, then remove `ADMIN_PASSWORD`.
 
 ### 3. Deploy the frontend to Vercel
 
@@ -103,7 +103,7 @@ Do not commit either `.env` file. Confirm `.gitignore` excludes `.env`, `.env.*`
 ### 4. Verify before launch
 
 - Visit `https://YOUR-RENDER-SERVICE.onrender.com/api/health`.
-- Test customer registration/login, product listing, admin login, product create/edit/delete, image upload, COD checkout, Paytm Payment Gateway TEST checkout, and order status/tracking.
+- Test customer registration/login, product listing, admin login, category/collection/coupon CRUD, product create/edit/delete, cart/wishlist, image upload, COD checkout, Paytm Payment Gateway TEST checkout, reviews, returns, and order status/tracking.
 - Use real brand-owned product images, accurate sizing/stock, prices, contact information and policies before public launch.
 
 ## Production limitations — do not skip
