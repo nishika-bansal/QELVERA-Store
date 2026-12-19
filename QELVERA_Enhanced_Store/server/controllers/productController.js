@@ -18,6 +18,7 @@ const mapProduct = (row) => {
   const { category_name, category_slug, ...p } = row;
   return {
     ...p,
+    _id: p.id,
     comparePrice: p.compare_price,
     collection_: p.collection_id,
     isFeatured: p.is_featured,
