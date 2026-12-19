@@ -62,22 +62,22 @@ function App(){
    </section>
    <section className="intro section-pad" id="about"><p className="eyebrow">THE QÉLVÉRA POINT OF VIEW</p><h2>Not made to follow.<br/><em>Made to express.</em></h2><p className="intro-text">QÉLVÉRA is a contemporary fashion house shaped around individuality. We bring together considered design, expressive details and a personal approach to dressing — so every piece feels like it belongs to you.</p><button className="text-link" onClick={()=>scroll('portfolio')}>DISCOVER OUR WORLD <ArrowRight size={16}/></button></section>
    <section className="collections" id="collections">
-    <div className="section-heading"><div><p className="eyebrow">CURATED FOR YOUR MOMENTS</p><h2>Explore the <em>edits.</em></h2></div><button className="text-link" onClick={()=>scroll('shop')}>VIEW ALL <ArrowRight size={16}/></button></div>
-    <div className="collection-grid">
-     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1100&q=85"/><span>01 / MODERN ETHNIC</span><b>Tradition, reimagined.</b></button>
-     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1100&q=85"/><span>02 / OCCASION</span><b>Made for the moment.</b></button>
-     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85"/><span>03 / EVERYDAY FORM</span><b>Effortless by design.</b></button>
+    <div className="section-heading"><div><p className="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2>Shop by <em>category.</em></h2></div><button className="text-link" onClick={()=>scroll('shop')}>SHOP ALL <ArrowRight size={16}/></button></div>
+    <div className="collection-grid qv-category-grid">
+     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="Contemporary western fashion"/><span>01 / WESTERN</span><b>Modern silhouettes.</b></button>
+     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1100&q=85" alt="Indian ethnic fashion"/><span>02 / ETHNIC</span><b>Tradition, reimagined.</b></button>
+     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1100&q=85" alt="Designer dresses"/><span>03 / DRESSES</span><b>Made for the moment.</b></button>
+     <button className="collection-card" onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85" alt="Co-ord fashion collection"/><span>04 / CO-ORDS</span><b>Effortless by design.</b></button>
     </div>
    </section>
    <section className="shop section-pad" id="shop">
-    <div className="section-heading"><div><p className="eyebrow">THE FIRST EDITION</p><h2>Considered <em>pieces.</em></h2></div><span className="muted">A study in shape, texture and feeling.</span></div>
+    <div className="section-heading"><div><p className="eyebrow">LOVED FOR A REASON</p><h2>QÉLVÉRA <em>bestsellers.</em></h2></div><span className="muted">Discover the pieces making a statement.</span></div>
     <div className="shop-controls"><span>{shown.length} pieces</span><select value={sortOrder} onChange={e=>setSortOrder(e.target.value)} aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></div><div className="product-grid">{shown.map(p=><article className="product" key={p.id}><div className="product-image"><img src={p.image} alt={p.name}/><span className="product-tag">{p.tag}</span><button className={`save-btn ${saved.includes(p.id)?'saved':''}`} onClick={()=>setSaved(s=>s.includes(p.id)?s.filter(x=>x!==p.id):[...s,p.id])} aria-label="Save item"><Heart size={17} fill={saved.includes(p.id)?'currentColor':'none'}/></button><button className="quick-add" onClick={()=>add(p)}>ADD TO BAG <Plus size={15}/></button></div><div className="product-info"><div><h3>{p.name}</h3><p>{p.type}</p></div><b>₹{p.price.toLocaleString('en-IN')}</b></div></article>)}</div>
     {shown.length===0&&<p className="empty">No pieces found. Try another search.</p>}
    </section>
-   <section className="qv-benefits" aria-label="The QÉLVÉRA experience">
-    <div><span>01</span><b>DESIGNED WITH INTENTION</b><p>Thoughtful details in every piece.</p></div>
-    <div><span>02</span><b>MADE TO FEEL LIKE YOU</b><p>Styles that celebrate your individuality.</p></div>
-    <div><span>03</span><b>A PERSONAL EXPERIENCE</b><p>From discovery to your doorstep.</p></div>
+   <section className="qv-promise">
+    <div className="qv-promise-heading"><p className="eyebrow">THE QÉLVÉRA DIFFERENCE</p><h2>Beautifully considered.<br/><em>Made to be yours.</em></h2></div>
+    <div className="qv-promise-grid"><article><span>01</span><b>THOUGHTFUL DESIGN</b><p>Distinctive silhouettes and details that feel personal.</p></article><article><span>02</span><b>QUALITY FIRST</b><p>Pieces selected with care for finish, feel and form.</p></article><article><span>03</span><b>PERSONAL SERVICE</b><p>A considered experience from first look to final fit.</p></article><article><span>04</span><b>MADE FOR MOMENTS</b><p>Styles for everyday expression and special occasions.</p></article></div>
    </section>
    <section className="qv-edit section-pad" id="the-qelvera-edit">
     <div className="section-heading"><div><p className="eyebrow">A CLOSER LOOK AT QÉLVÉRA</p><h2>Find your <em>feeling.</em></h2></div><span className="muted">A considered edit for every moment.</span></div>
