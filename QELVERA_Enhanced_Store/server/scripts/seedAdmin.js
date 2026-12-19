@@ -1,19 +1,27 @@
 import 'dotenv/config';
-import mongoose from 'mongoose';
-import User from '../models/User.js';
-import BrandSettings from '../models/BrandSettings.js';
+import bcrypt from 'bcryptjs';
+import { query, closePool } from '../config/postgres.js';
 
-const { ADMIN_EMAIL, ADMIN_PASSWORD, MONGODB_URI } = process.env;
+const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 if (!ADMIN_EMAIL || !ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12) {
   console.error('Set ADMIN_EMAIL and ADMIN_PASSWORD (12+ chars) in server/.env, then run again.');
   process.exit(1);
 }
-await mongoose.connect(MONGODB_URI);
-if (await User.findOne({ role: 'admin' })) {
-  console.log('An admin already exists. Nothing changed.');
-} else {
-  await User.create({ name: 'QÉLVÉRA Admin', email: ADMIN_EMAIL, password: ADMIN_PASSWORD, role: 'admin' });
-  console.log('Admin created. Remove ADMIN_PASSWORD from .env now.');
+
+try {
+  const existing = await query("select id from public.users where role = 'admin' limit 1");
+  if (existing.rowCount) {
+    console.log('An admin already exists. Nothing changed.');
+  } else {
+    const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+    await query(
+      `insert into public.users (name, email, password_hash, role)
+       values ('QÉLVÉRA Admin', $1, $2, 'admin')`,
+      [ADMIN_EMAIL.trim().toLowerCase(), passwordHash]
+    );
+    console.log('Admin created. Remove ADMIN_PASSWORD from .env now.');
+  }
+  await query('insert into public.brand_settings default values');
+} finally {
+  await closePool();
 }
-if (!(await BrandSettings.findOne())) await BrandSettings.create({});
-await mongoose.disconnect();
