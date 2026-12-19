@@ -60,10 +60,11 @@ export const crud = (kind) => {
 export const categories = crud('categories');
 export const collections = crud('collections');
 
-const couponSchema = z.object({
+const couponBaseSchema = z.object({
   code: z.string().min(3), type: z.enum(['percent', 'fixed']), value: z.number().positive(), minOrder: z.number().min(0).optional(),
   expiresAt: z.string().datetime().optional(), usageLimit: z.number().int().positive().optional(), isActive: z.boolean().optional()
-}).refine(c => c.type !== 'percent' || c.value <= 100, 'Percent coupon cannot exceed 100');
+});
+const couponSchema = couponBaseSchema.refine(c => c.type !== 'percent' || c.value <= 100, 'Percent coupon cannot exceed 100');
 const mapCoupon = c => ({ ...c, _id: c.id, minOrder: Number(c.min_order), expiresAt: c.expires_at, usageLimit: c.usage_limit, usedCount: c.used_count, isActive: c.is_active, createdAt: c.created_at, updatedAt: c.updated_at });
 
 export const couponAdmin = {
@@ -81,7 +82,8 @@ export const couponAdmin = {
     res.status(201).json({ success: true, item: mapCoupon(result.rows[0]) });
   }),
   update: asyncHandler(async (req, res) => {
-    const d = couponSchema.partial().parse(req.body);
+    const d = couponBaseSchema.partial().parse(req.body);
+    if (d.type === 'percent' && d.value !== undefined && d.value > 100) throw new AppError('Percent coupon cannot exceed 100', 400);
     const fields = { code:'code', type:'type', value:'value', minOrder:'min_order', expiresAt:'expires_at', usageLimit:'usage_limit', isActive:'is_active' };
     const entries = Object.entries(d).filter(([k]) => fields[k]);
     if (!entries.length) throw new AppError('No valid coupon fields supplied', 400);
