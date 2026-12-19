@@ -31,7 +31,7 @@ export const crud = (kind) => {
     }),
     create: asyncHandler(async (req, res) => {
       const d = nameSchema.parse(req.body);
-      const keys = Object.keys(d).filter(k => config.columns[k]);
+      const keys = Object.keys(d).filter(k => k !== 'name' && config.columns[k]);
       const cols = ['name', 'slug', ...keys.map(k => config.columns[k])];
       const vals = [d.name.trim(), slugify(d.name), ...keys.map(k => d[k])];
       const placeholders = vals.map((_, i) => `$${i + 1}`);
