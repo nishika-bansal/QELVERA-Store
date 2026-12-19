@@ -21,7 +21,7 @@ try {
     );
     console.log('Admin created. Remove ADMIN_PASSWORD from .env now.');
   }
-  await query('insert into public.brand_settings (brand_name) select 'QÉLVÉRA' where not exists (select 1 from public.brand_settings)');
+  await query("insert into public.brand_settings (brand_name) select 'QÉLVÉRA' where not exists (select 1 from public.brand_settings)");
 } finally {
   await closePool();
 }
