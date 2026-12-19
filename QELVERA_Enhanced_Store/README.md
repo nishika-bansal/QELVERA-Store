@@ -15,7 +15,7 @@ A premium editorial storefront for an independent fashion label, paired with an 
 - Customer coupon-code entry at checkout; discount eligibility and amount are validated on the server.
 - Verified-buyer reviews: only customers with a delivered order can submit a product review.
 - Return/exchange request API for delivered orders within the configured return window; customer requests are stored in PostgreSQL.
-- Custom-design enquiries saved to MongoDB.
+- Custom-design enquiries saved to Supabase PostgreSQL.
 
 ### Private Admin Studio (`/admin`)
 - Admin-only sign-in; public customer accounts cannot access admin APIs.
@@ -74,7 +74,7 @@ Remove `ADMIN_PASSWORD` from the environment after the admin account is created.
 - **Paytm Payment Gateway:** set `PAYTM_MID`, `PAYTM_MERCHANT_KEY`, `PAYTM_WEBSITE_NAME`, `PAYTM_ENV=staging`, and `API_PUBLIC_URL` for online payment testing. Use live keys only after Paytm Payment Gateway account/KYC approval and end-to-end testing.
 - **COD:** no payment provider keys required; configure whether COD should be offered operationally before launch.
 
-Never put MongoDB credentials, JWT secrets, `PAYTM_MERCHANT_KEY`, or Cloudinary API secret in frontend variables or GitHub.
+Never put Supabase database credentials, JWT secrets, `PAYTM_MERCHANT_KEY`, or Cloudinary API secret in frontend variables or GitHub.
 
 ## Deploy
 
