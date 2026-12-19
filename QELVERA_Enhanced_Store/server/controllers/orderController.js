@@ -144,7 +144,7 @@ export const createCheckout = asyncHandler(async (req, res) => {
   }
 
   try {
-    const payment = await initiatePaytmPayment({ order: { ...order, orderNumber, total }, customer: req.user });
+    const payment = await initiatePaytmPayment({ order: { ...order, user: req.user.id, orderNumber, total, shippingAddress }, customer: req.user });
     await query('update public.orders set paytm_order_id = $1, updated_at = now() where id = $2', [orderNumber, order.id]);
     res.status(201).json({ success: true, orderId: order.id, orderNumber, txnToken: payment.txnToken, mid: payment.mid, domain: payment.domain, amount: payment.amount });
   } catch (error) {
