@@ -176,3 +176,33 @@ footer{background:#191612}
 .qv-bundle-grid i{display:flex;align-items:center;gap:8px;margin:17px 20px 22px;font-style:normal;font-size:8px;letter-spacing:1.3px;color:#8b7659}
 @media(max-width:900px){.qv-store-hero{height:650px}.qv-bundle-grid img{height:320px}}
 @media(max-width:650px){.qv-store-hero{height:680px;min-height:0}.qv-store-hero .hero-copy h1{font-size:59px}.qv-store-hero .hero-copy>p:not(.eyebrow){font-size:11px}.hero-secondary{margin:12px 0 0;padding:13px;font-size:7px}.qv-bundle-grid{grid-template-columns:1fr;gap:22px}.qv-bundle-grid img{height:390px}.qv-bundle-grid b{font-size:23px}}
+
+/* Asymmetric luxury editorial homepage inspired by the supplied reference */
+.qv-editorial-home{display:grid;grid-template-columns:1.18fr 1fr;gap:4px;background:#111;padding:4px;min-height:650px}
+.qv-editorial-campaign,.qv-editorial-feature{position:relative;overflow:hidden;min-height:650px;background:#8e7968}
+.qv-editorial-campaign>img,.qv-editorial-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qv-editorial-campaign>img{object-position:center 35%}
+.qv-editorial-overlay{position:absolute;left:7%;bottom:12%;color:#fff;max-width:520px;text-shadow:0 2px 20px rgba(0,0,0,.18)}
+.qv-editorial-overlay h1{font:clamp(55px,6vw,88px)/.98 Georgia,serif;letter-spacing:-2px;margin:15px 0}
+.qv-editorial-overlay h1 em,.qv-editorial-feature h2 em{font-weight:400}
+.qv-editorial-overlay>p:not(.eyebrow){font-size:13px;letter-spacing:.5px;margin-bottom:22px}
+.qv-campaign-index,.qv-feature-label{position:absolute;bottom:18px;left:22px;color:#fff;font-size:8px;letter-spacing:1.7px}
+.qv-editorial-side{display:grid;grid-template-rows:1fr 1fr;gap:4px;min-width:0}
+.qv-mini-shop{background:#f8f7f4;padding:clamp(20px,3vw,42px);display:flex;flex-direction:column;justify-content:center;min-height:320px}
+.qv-mini-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.qv-mini-heading h2{font:clamp(25px,2.5vw,38px)/1.05 Georgia,serif;margin:7px 0 0;color:#29251f}
+.qv-mini-heading h2 em{font-weight:400}
+.qv-mini-heading .eyebrow{font-size:8px;letter-spacing:1.6px}
+.qv-mini-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.qv-mini-categories button{border:0;background:transparent;padding:0;text-align:left;min-width:0;color:#27231e;cursor:pointer}
+.qv-mini-categories img{width:100%;height:clamp(115px,15vw,190px);object-fit:cover;object-position:center top;display:block;margin-bottom:10px}
+.qv-mini-categories b{display:block;font-size:8px;letter-spacing:1.2px}
+.qv-mini-categories span{display:block;font-size:9px;color:#8b765e;margin-top:5px}
+.qv-editorial-feature{min-height:310px}
+.qv-editorial-feature>img{object-position:center 34%}
+.qv-feature-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,20,17,.48),rgba(24,20,17,.02) 80%)}
+.qv-feature-copy{position:absolute;left:7%;top:50%;transform:translateY(-50%);color:#fff}
+.qv-feature-copy h2{font:clamp(36px,4vw,58px)/.98 Georgia,serif;margin:10px 0 20px}
+.qv-feature-copy .light-btn{padding:12px 15px;font-size:8px}
+@media(max-width:760px){.qv-editorial-home{grid-template-columns:1fr}.qv-editorial-campaign{min-height:590px}.qv-editorial-side{grid-template-rows:auto auto}.qv-mini-shop{min-height:0;padding:24px 18px}.qv-mini-categories{gap:8px}.qv-mini-categories img{height:145px}.qv-editorial-feature{min-height:370px}.qv-editorial-overlay h1{font-size:58px}}
+@media(max-width:420px){.qv-mini-categories{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.qv-mini-categories img{height:180px}.qv-mini-heading{align-items:start;flex-direction:column}}
