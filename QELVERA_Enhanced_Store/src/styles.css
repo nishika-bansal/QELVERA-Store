@@ -154,3 +154,25 @@
 footer{background:#191612}
 @media(max-width:900px){.qv-category-grid .collection-card img{height:340px}.product-image{height:360px}.intro:before,.intro:after{display:none}}
 @media(max-width:650px){.announcement{height:30px;font-size:6.5px;letter-spacing:.8px}.hero{min-height:620px}.hero-copy{top:22%}.collections{padding-top:65px}.qv-category-grid .collection-card img{height:235px}.qv-category-grid .collection-card span{padding:0 11px;font-size:7px}.qv-category-grid .collection-card b{padding:0 11px 17px;font-size:16px}.product-image{height:270px}.product-info{padding:12px 10px 15px}.product-info h3{font-size:15px}.shop-controls{font-size:9px}.qv-promise:after{font-size:220px;bottom:-70px}}
+
+/* Rosier-inspired D2C storefront structure, tailored to QÉLVÉRA fashion */
+.qv-store-hero{height:min(760px,72vw);min-height:590px}
+.qv-store-hero .hero-img{object-position:center 34%}
+.qv-store-hero .hero-copy{max-width:650px}
+.qv-store-hero .hero-copy>p:not(.eyebrow){font-size:14px;line-height:1.9}
+.qv-store-hero .hero-copy h1{font-size:clamp(62px,8vw,108px);line-height:.98;letter-spacing:-2px}
+.hero-secondary{display:inline-flex;align-items:center;justify-content:center;margin:18px 0 0 18px;padding:15px 19px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.7);color:#fff;font-size:9px;letter-spacing:1.5px;cursor:pointer}
+.qv-store-benefits{background:#f0ede6}
+.qv-store-benefits>div{min-width:0}
+.qv-store-benefits b{font-size:9px;letter-spacing:1.5px}
+.qv-store-benefits p{font-size:15px;line-height:1.5}
+.qv-outfit-bundles{background:#f7f5f0}
+.qv-bundle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.qv-bundle-grid button{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:#fff;color:#29241f;cursor:pointer;overflow:hidden;box-shadow:0 8px 26px rgba(43,34,23,.055)}
+.qv-bundle-grid img{width:100%;height:410px;object-fit:cover;transition:transform .65s ease}
+.qv-bundle-grid button:hover img{transform:scale(1.04)}
+.qv-bundle-grid span{margin:19px 20px 0;font-size:8px;letter-spacing:1.6px;color:#82715b}
+.qv-bundle-grid b{margin:8px 20px 0;font:26px Georgia,serif;font-weight:400}
+.qv-bundle-grid i{display:flex;align-items:center;gap:8px;margin:17px 20px 22px;font-style:normal;font-size:8px;letter-spacing:1.3px;color:#8b7659}
+@media(max-width:900px){.qv-store-hero{height:650px}.qv-bundle-grid img{height:320px}}
+@media(max-width:650px){.qv-store-hero{height:680px;min-height:0}.qv-store-hero .hero-copy h1{font-size:59px}.qv-store-hero .hero-copy>p:not(.eyebrow){font-size:11px}.hero-secondary{margin:12px 0 0;padding:13px;font-size:7px}.qv-bundle-grid{grid-template-columns:1fr;gap:22px}.qv-bundle-grid img{height:390px}.qv-bundle-grid b{font-size:23px}}
