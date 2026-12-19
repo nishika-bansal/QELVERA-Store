@@ -89,3 +89,18 @@
 .qv-testimonial-line{font:italic 19px/1.7 Georgia,serif;color:#756b5d;max-width:620px;margin:25px auto}
 .qv-testimonials>span{font-size:8px;letter-spacing:2px;color:#8b7659}
 @media(max-width:650px){.qv-benefits{grid-template-columns:1fr;gap:0;padding:20px 7%}.qv-benefits>div{border-right:0;border-bottom:1px solid #d2c9bb;padding:16px 4px}.qv-benefits>div:last-child{border-bottom:0}.qv-edit-grid{grid-template-columns:1fr;gap:30px}.qv-edit-grid img{height:420px}.qv-testimonials{padding:65px 22px}.qv-testimonial-line{font-size:17px}}
+
+/* QÉLVÉRA storefront refresh inspired by modern D2C shopping journeys */
+.qv-category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.qv-category-grid .collection-card img{height:360px}
+.qv-category-grid .collection-card b{font-size:21px}
+.qv-promise{padding:88px 9%;background:#24211d;color:#f7f3eb;display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:center}
+.qv-promise-heading h2{font:400 clamp(40px,4.8vw,62px)/1.08 'Playfair Display',serif;letter-spacing:-1.4px;margin:0}
+.qv-promise-heading h2 em{font-weight:400}
+.qv-promise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 24px}
+.qv-promise-grid article{border-top:1px solid #5b5145;padding-top:16px}
+.qv-promise-grid article span{display:block;color:#b49b78;font:italic 17px Georgia,serif;margin-bottom:13px}
+.qv-promise-grid article b{font-size:8px;letter-spacing:1.6px;color:#e9dfd0}
+.qv-promise-grid article p{font:15px/1.7 Georgia,serif;color:#c4baad;margin:9px 0 0}
+@media(max-width:900px){.qv-category-grid{grid-template-columns:repeat(2,1fr)}.qv-category-grid .collection-card img{height:330px}.qv-promise{grid-template-columns:1fr;gap:35px;padding:70px 7%}}
+@media(max-width:650px){.qv-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.qv-category-grid .collection-card img{height:250px}.qv-category-grid .collection-card b{font-size:18px}.qv-promise{padding:62px 7%}.qv-promise-grid{gap:24px 14px}.qv-promise-grid article p{font-size:13px}}
