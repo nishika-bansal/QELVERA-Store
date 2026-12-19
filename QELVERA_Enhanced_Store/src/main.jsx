@@ -54,27 +54,11 @@ function App(){
   {searchOpen&&<div className="searchbar"><Search size={17}/><input autoFocus placeholder="Search the collection..." value={query} onChange={e=>{setQuery(e.target.value);scroll('shop')}}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}>CLOSE</button></div>}
   {mobileOpen&&<div className="mobile-panel"><button onClick={()=>scroll('shop')}>Shop</button><button onClick={()=>scroll('collections')}>Collections</button><button onClick={()=>scroll('studio')}>Custom Studio</button><button onClick={()=>scroll('portfolio')}>Our World</button><button onClick={()=>scroll('about')}>About</button><button onClick={()=>scroll('contact')}>Contact</button></div>}
   <main>
-   <section className="qv-editorial-home" id="home">
-    <div className="qv-editorial-campaign">
-     <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1500&q=90" alt="QÉLVÉRA signature couture campaign"/>
-     <div className="qv-editorial-overlay"><p className="eyebrow light">QÉLVÉRA · THE SIGNATURE COLLECTION</p><h1>Wear your<br/><em>own story.</em></h1><p>Distinctive fashion. Individual expression.</p><button className="light-btn" onClick={()=>scroll('shop')}>DISCOVER THE COLLECTION <ArrowRight size={15}/></button></div>
-     <span className="qv-campaign-index">01 — THE SIGNATURE EDIT</span>
-    </div>
-    <div className="qv-editorial-side">
-     <div className="qv-mini-shop"><div className="qv-mini-heading"><div><p className="eyebrow">CURATED FOR YOU</p><h2>Shop by <em>category.</em></h2></div><button className="text-link" onClick={()=>scroll('collections')}>VIEW ALL <ArrowRight size={13}/></button></div>
-      <div className="qv-mini-categories">
-       <button onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=85" alt="Western collection"/><b>WESTERN</b><span>Explore edit ↗</span></button>
-       <button onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=500&q=85" alt="Ethnic collection"/><b>ETHNIC</b><span>Explore edit ↗</span></button>
-       <button onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=500&q=85" alt="Dresses collection"/><b>DRESSES</b><span>Explore edit ↗</span></button>
-       <button onClick={()=>scroll('shop')}><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=85" alt="Co-ord collection"/><b>CO-ORDS</b><span>Explore edit ↗</span></button>
-      </div>
-     </div>
-     <div className="qv-editorial-feature">
-      <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1200&q=85" alt="QÉLVÉRA designer occasionwear edit"/>
-      <div className="qv-feature-shade"></div><div className="qv-feature-copy"><p className="eyebrow light">THE ART OF DRESSING</p><h2>Make an<br/><em>entrance.</em></h2><button className="light-btn" onClick={()=>scroll('shop')}>SHOP OCCASIONWEAR <ArrowRight size={14}/></button></div>
-      <span className="qv-feature-label">02 — THE OCCASION EDIT</span>
-     </div>
-    </div>
+   <section className="hero qv-store-hero qv-full-editorial-hero" id="home">
+    <img className="hero-img" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90" alt="QÉLVÉRA signature fashion campaign"/>
+    <div className="hero-shade"></div>
+    <div className="hero-copy"><p className="eyebrow light">QÉLVÉRA · THE SIGNATURE COLLECTION</p><h1>Wear your<br/><em>own story.</em></h1><p>Distinctive fashion. Individual expression.<br/>Discover pieces that feel unmistakably yours.</p><button className="light-btn" onClick={()=>scroll('shop')}>DISCOVER THE COLLECTION <ArrowRight size={16}/></button></div>
+    <div className="hero-bottom"><span>01 — THE SIGNATURE EDIT</span><span>DESIGNED WITH INTENTION</span><span>EXPLORE QÉLVÉRA <ArrowDownRight size={14}/></span></div>
    </section>
    <section className="intro section-pad" id="about"><p className="eyebrow">THE QÉLVÉRA POINT OF VIEW</p><h2>Not made to follow.<br/><em>Made to express.</em></h2><p className="intro-text">QÉLVÉRA is a contemporary fashion house shaped around individuality. We bring together considered design, expressive details and a personal approach to dressing — so every piece feels like it belongs to you.</p><button className="text-link" onClick={()=>scroll('portfolio')}>DISCOVER OUR WORLD <ArrowRight size={16}/></button></section>
    <section className="collections" id="collections">
