@@ -67,3 +67,25 @@
 .admin-product-actions{display:flex;gap:8px;align-items:center}.admin-product-actions button{border:1px solid #cfc8bc;background:transparent;padding:8px 10px;font-size:8px;letter-spacing:1px}.admin-product-actions .admin-delete{color:#9a604e;border-color:#d9bcb2}
 .shop-controls{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px;color:#777;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.shop-controls select{border:1px solid #d8d2c8;background:transparent;padding:11px 14px;color:#29251f;font:inherit;letter-spacing:normal;text-transform:none;min-width:190px}.admin-list article button,.admin-table article button{border:1px solid #c9c1b5;background:transparent;padding:9px 12px;font-size:10px;letter-spacing:.08em;cursor:pointer}.admin-table article{display:flex;justify-content:space-between;align-items:center;gap:20px}.admin-table article select{padding:9px;border:1px solid #d8d2c8;background:#fff;text-transform:capitalize}.admin-form label input,.admin-form label select{width:100%}
 @media(max-width:640px){.shop-controls{align-items:flex-start;gap:12px;flex-direction:column}.admin-table article{align-items:flex-start;flex-direction:column}}
+
+/* Editorial storefront enhancements */
+.qv-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:30px 8%;background:#e9e4da;border-top:1px solid #ded7cb;border-bottom:1px solid #ded7cb}
+.qv-benefits>div{padding:8px 18px;border-right:1px solid #d2c9bb}
+.qv-benefits>div:last-child{border-right:0}
+.qv-benefits span{display:block;font:italic 18px Georgia,serif;color:#a18a6b;margin-bottom:12px}
+.qv-benefits b,.qv-edit-grid span{font-size:8px;letter-spacing:1.7px;color:#625847}
+.qv-benefits p{font:16px Georgia,serif;color:#4e483f;margin:8px 0 0}
+.qv-edit{background:#f7f5f0}
+.qv-edit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.qv-edit-grid button{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:transparent;color:#29241f;cursor:pointer;overflow:hidden}
+.qv-edit-grid img{width:100%;height:390px;object-fit:cover;transition:transform .5s}
+.qv-edit-grid button:hover img{transform:scale(1.035)}
+.qv-edit-grid span{margin-top:18px}
+.qv-edit-grid b{font:24px Georgia,serif;font-weight:400;margin-top:8px}
+.qv-edit-grid i{display:flex;align-items:center;gap:9px;font-style:normal;font-size:8px;letter-spacing:1.4px;margin-top:17px;color:#8b7659}
+.qv-testimonials{text-align:center;padding:86px 20px;background:#eae6de;color:#29251f}
+.qv-testimonials h2{font:400 clamp(38px,5vw,58px)/1.1 Georgia,serif;margin:0}
+.qv-testimonials h2 em{font-style:italic}
+.qv-testimonial-line{font:italic 19px/1.7 Georgia,serif;color:#756b5d;max-width:620px;margin:25px auto}
+.qv-testimonials>span{font-size:8px;letter-spacing:2px;color:#8b7659}
+@media(max-width:650px){.qv-benefits{grid-template-columns:1fr;gap:0;padding:20px 7%}.qv-benefits>div{border-right:0;border-bottom:1px solid #d2c9bb;padding:16px 4px}.qv-benefits>div:last-child{border-bottom:0}.qv-edit-grid{grid-template-columns:1fr;gap:30px}.qv-edit-grid img{height:420px}.qv-testimonials{padding:65px 22px}.qv-testimonial-line{font-size:17px}}
